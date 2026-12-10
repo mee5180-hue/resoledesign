@@ -891,9 +891,6 @@
 <section class="hero-slider">
   <div class="slider-track" id="sliderTrack">
     <div class="slide">
-      <img src="soomvoni_main.png" alt="숨보니 말랑두 오일 샴푸">
-    </div>
-    <div class="slide">
       <img src="pernu_main.png" alt="PERNU BUDE BARRIER 인샤워 바디로션">
     </div>
     <div class="slide">
@@ -915,14 +912,13 @@
     <div class="dot active" onclick="goSlide(0)"></div>
     <div class="dot" onclick="goSlide(1)"></div>
     <div class="dot" onclick="goSlide(2)"></div>
-    <div class="dot" onclick="goSlide(3)"></div>
   </div>
 </section>
 
 <script>
   let current = 0;
-  const total = 4;
   const track = document.getElementById('sliderTrack');
+  const total = track.children.length;
   const dots = document.querySelectorAll('.dot');
 
   function updateSlider() {
@@ -994,7 +990,6 @@
   <div class="product-grid">
 
     <!-- Product 1 -->
-    <a href="product-sumboni.html" class="product-card" style="display:block;"><div class="product-img"><img src="resole-lotion-demo/assets/soomvoni-mallangdu/shop/thumbnail-ai-04.png" alt="숨보니 말랑두 오일 샴푸 150 mL" style="width:100%;height:100%;object-fit:contain"></div><div class="product-info"><div class="product-brand">soomvoni</div><div class="product-name">말랑두 오일 샴푸 150 mL</div><div class="product-tags"><span class="product-tag">올인원 오일 샴푸</span><span class="product-tag">두피 케어</span></div><div class="product-price"><span>29,800원</span></div></div></a>
 
     <!-- Product 2 -->
     <a href="product-pernu.html" class="product-card" style="display:block;">
@@ -1239,18 +1234,6 @@
     <a href="#" class="view-all">전체보기 →</a>
   </div>
   <div class="review-grid">
-    <div class="review-card">
-      <div class="review-header">
-        <div class="reviewer-avatar avatar-a">김*연</div>
-        <div class="reviewer-info">
-          <div class="reviewer-name">김*연</div>
-          <div class="reviewer-product">말랑두 오일 샴푸</div>
-          <div class="stars" style="margin-top:4px;"><span class="star" style="font-size:11px;">★★★★★</span></div>
-        </div>
-      </div>
-      <div class="review-text">두피가 예민한 편인데 자극 없이 부드럽게 세정되고 향이 너무 좋아요. 사용한 지 한 달 됐는데 모발에도 확실히 윤기가 생겼어요. 재구매 의사 100%입니다.</div>
-      <div class="review-date">2025.06.12</div>
-    </div>
     <div class="review-card">
       <div class="review-header">
         <div class="reviewer-avatar avatar-b">박*민</div>
