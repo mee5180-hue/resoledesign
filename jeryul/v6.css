@@ -141,3 +141,11 @@
 .v6-enhanced .v6-steps>div>p{transition:opacity .45s var(--v6-ease),transform .5s var(--v6-ease)}
 .v6-enhanced .v6-steps>div:not(.is-visible)>p{opacity:.55;transform:translateY(1cqw)}
 .v6 .first-price b .v6-count,.v6 .first-price b .v6-count>span{font-size:inherit}
+
+.portfolio-motion{margin:0 8cqw 5.5cqw;border-block:1px solid #bfb6a8;padding:0;color:#274638}
+.portfolio-motion summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:4cqw;cursor:pointer;font-size:3.75cqw;font-weight:650;list-style:none}
+.portfolio-motion summary::-webkit-details-marker{display:none}
+.portfolio-motion summary::after{content:"+";font-size:5cqw;color:#856737}
+.portfolio-motion[open] summary::after{content:"−"}
+.portfolio-motion video{display:block;width:min(100%,360px);height:auto;aspect-ratio:4/5;margin:0 auto;background:#e5ddd0}
+.portfolio-motion>.fine{text-align:center;padding:2.6cqw 0 3cqw}
