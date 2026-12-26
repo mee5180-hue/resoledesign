@@ -133,3 +133,31 @@
   queueScroll();
 })();
 
+
+/* Preserve autoplay on entry and show a fully static poster in reduced-motion mode. */
+(() => {
+  const clips = Array.from(document.querySelectorAll('.v6-clip video'));
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const visible = new Set();
+  function sync() {
+    for (const clip of clips) {
+      clip.muted = true;
+      if (reduced.matches || !visible.has(clip)) clip.pause();
+      else clip.play().catch(() => {});
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      sync();
+    }, {threshold:.2});
+    clips.forEach(clip => observer.observe(clip));
+  } else {
+    clips.forEach(clip => visible.add(clip));
+  }
+  reduced.addEventListener('change', sync);
+  sync();
+})();

@@ -142,10 +142,26 @@
 .v6-enhanced .v6-steps>div:not(.is-visible)>p{opacity:.55;transform:translateY(1cqw)}
 .v6 .first-price b .v6-count,.v6 .first-price b .v6-count>span{font-size:inherit}
 
-.portfolio-motion{margin:0 8cqw 5.5cqw;border-block:1px solid #bfb6a8;padding:0;color:#274638}
-.portfolio-motion summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:4cqw;cursor:pointer;font-size:3.75cqw;font-weight:650;list-style:none}
-.portfolio-motion summary::-webkit-details-marker{display:none}
-.portfolio-motion summary::after{content:"+";font-size:5cqw;color:#856737}
-.portfolio-motion[open] summary::after{content:"−"}
-.portfolio-motion video{display:block;width:min(100%,360px);height:auto;aspect-ratio:4/5;margin:0 auto;background:#e5ddd0}
-.portfolio-motion>.fine{text-align:center;padding:2.6cqw 0 3cqw}
+/* Editorial web type. Product information and commerce UI keep Pretendard. */
+.v6 :is(h1,h2){font-family:"Noto Serif KR",serif;font-weight:700;letter-spacing:-.02em;line-height:1.28;overflow-wrap:break-word}
+.v6 #P19_Info h2{font-family:Pretendard,"Malgun Gothic",sans-serif;font-weight:680;letter-spacing:-.058em;line-height:1.18}
+.v6 :is(.en,.brand,.editorial-italic,.editorial-tag b,.editorial-tag em,.hero-footer span,.three i){font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:.13em}
+.v6 :is(.brand,.editorial-tag b,.en){font-weight:600}
+.v6 :is(.editorial-italic,.editorial-tag em){font-weight:500;font-style:italic}
+.v6 .hero-areas{font-family:Pretendard,"Malgun Gothic",sans-serif}
+.v6-motion{margin:0;min-width:0}
+.v6-clip{overflow:hidden;background:#e5ddd0}
+.v6-clip video{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover}
+.v6-clip>.v6-still-img{display:none}
+.v6-motion>figcaption{padding:2.6cqw 8cqw 3cqw;background:#ede7dc}
+.v6 #P02_Value .v6-clip video{aspect-ratio:1;object-position:center 53%}
+.v6 #P08_Moisture .v6-motion{display:flex;flex-direction:column;align-self:stretch}
+.v6 #P08_Moisture .v6-clip{flex:1;min-height:66cqw}
+.v6 #P08_Moisture .v6-clip video{aspect-ratio:auto}
+.v6 #P08_Moisture .v6-motion figcaption{padding-inline:2.3cqw}
+.v6 #P15_HowTo .v6-clip video{aspect-ratio:5/4;object-position:center 44%}
+@media (prefers-reduced-motion: reduce){
+ .v6-clip video{display:none}
+ .v6-clip>.v6-still-img{display:block}
+}
+.v6 section:not(#P19_Info) :is(h1,h2),.v6-title-line{text-wrap:balance}
