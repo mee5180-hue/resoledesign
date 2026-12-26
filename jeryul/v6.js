@@ -1,5 +1,6 @@
 (() => {
   const progress = document.querySelector('.v6-progress > span');
+  const endCta = document.querySelector('.v6-shimmer');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const config = JSON.parse(document.getElementById('jeryul-config').textContent);
   const tablists = document.querySelectorAll('.v6-tabs');
@@ -55,6 +56,7 @@
       return [stage, Math.round(scale * 18)];
     });
     progress.style.transform = `scaleX(${ratio})`;
+    if (ratio >= .999) endCta?.classList.add('is-visible');
     offsets.forEach(([stage, offset]) => stage.style.setProperty('--depth-y', `${offset}px`));
   }
 
@@ -82,7 +84,7 @@
     label.style.setProperty('--number-width', `${label.getBoundingClientRect().width}px`);
     const start = performance.now();
     const tick = now => {
-      const elapsed = Math.min(1, Math.max(0, (now - start) / 720));
+      const elapsed = Math.min(1, Math.max(0, (now - start) / 1450));
       const value = Math.round(end * (1 - (1 - elapsed) ** 3));
       label.textContent = format.format(value);
       if (elapsed < 1) countTimers.set(item, requestAnimationFrame(tick));
@@ -94,24 +96,25 @@
   if ('IntersectionObserver' in window) {
     document.querySelectorAll('main > section').forEach(section => {
       section.querySelectorAll('[data-reveal]').forEach((el, index) => {
-        el.style.setProperty('--reveal-delay', `${(index % 4) * 80}ms`);
+        el.style.setProperty('--reveal-delay', `${(index % 4) * 180}ms`);
       });
     });
     document.querySelectorAll('[data-chart] dd > i').forEach((el, i) => {
-      el.parentElement.style.setProperty('--bar-delay', `${i * 80}ms`);
+      el.parentElement.style.setProperty('--bar-delay', `${i * 160}ms`);
     });
     document.querySelectorAll('[data-compare] tr').forEach((row, i) => {
-      row.style.setProperty('--row-delay', `${i * 75}ms`);
+      row.style.setProperty('--row-delay', `${i * 140}ms`);
     });
+    const revealThreshold = 0.28;
     const enter = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
+        if (!entry.isIntersecting || entry.intersectionRatio < revealThreshold) continue;
         const el = entry.target;
         el.classList.add('is-visible');
         if (el.matches('.v6-count')) animateCount(el);
         enter.unobserve(el);
       }
-    }, { threshold: 0.12 });
+    }, { threshold: revealThreshold, rootMargin: '0px 0px -10% 0px' });
     const depth = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (entry.isIntersecting) activeStages.add(entry.target);
