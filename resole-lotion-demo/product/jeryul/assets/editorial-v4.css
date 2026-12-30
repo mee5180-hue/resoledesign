@@ -1,0 +1,79 @@
+.editorial-italic,.editorial-tag em{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;letter-spacing:.005em}
+.hero-copy .hero-note{font-size:3.6cqw;line-height:1.05;color:#5d492f;margin:.45cqw 0 0}
+.hero-copy h1{margin:1.7cqw 0 1.65cqw}
+.editorial-tag{display:flex;flex-wrap:wrap;align-items:baseline;gap:2.1cqw;margin:0 0 2.6cqw}
+.editorial-tag b{font-size:2.6cqw;letter-spacing:.14em;color:#6c5431}
+.editorial-tag em{font-size:3.7cqw;color:#3a5346}
+.solution header>.editorial-tag{margin:0 0 2.4cqw}
+.solution .editorial-tag b,.solution .editorial-tag em{color:#eddbb5}
+.research .split .design-note{margin:0 0 2cqw;color:#6c5431;font-size:4.05cqw;line-height:1.1}
+
+.reveal{position:relative;isolation:isolate;overflow:hidden;background:#dacfc1}
+.reveal>img{display:block;width:100%}
+.reveal::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:
+   repeating-linear-gradient(117deg,#e5dace24 0px,#e5dace24 1px,transparent 1px,transparent 3px),
+   linear-gradient(145deg,#eae1d133,#ddd0b411);
+ backdrop-filter:blur(.62cqw) saturate(.82);
+ clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,
+  var(--x) var(--y),var(--r) var(--y),var(--r) var(--b),var(--x) var(--b),var(--x) var(--y),0 0);
+}
+.reveal>i{
+ position:absolute;z-index:1;left:var(--x);top:var(--y);
+ width:calc(var(--r) - var(--x));height:calc(var(--b) - var(--y));
+ color:#fff8e7;filter:drop-shadow(0 1px 1px #3b2d28a0);pointer-events:none;
+ background:
+   linear-gradient(currentColor,currentColor) top left,linear-gradient(currentColor,currentColor) top right,
+   linear-gradient(currentColor,currentColor) bottom left,linear-gradient(currentColor,currentColor) bottom right;
+ background-size:2.5cqw 1px;background-repeat:no-repeat;
+}
+.reveal>i::before{
+ content:"";position:absolute;inset:0;
+ background:
+   linear-gradient(currentColor,currentColor) top left,linear-gradient(currentColor,currentColor) top right,
+   linear-gradient(currentColor,currentColor) bottom left,linear-gradient(currentColor,currentColor) bottom right;
+ background-size:1px 2.5cqw;background-repeat:no-repeat;
+}
+.reveal-neck{--x:19%;--y:27%;--r:62%;--b:68%}
+.reveal-spread{--x:12%;--y:39%;--r:87%;--b:77%}
+.reveal-spread>img{height:85cqw;object-position:50% 52%}
+.reveal-texture{--x:16%;--y:25%;--r:84%;--b:74%}
+.reveal-texture>img{height:72cqw;object-position:center 49%}
+
+.paper{
+ position:relative;z-index:1;
+ background:
+  repeating-linear-gradient(18deg,#98795208 0px,#98795208 1px,transparent 1px,transparent 3px),
+  linear-gradient(148deg,#fffcf5,#f2ecdf);
+ border:1px solid #d8cbb5;
+ box-shadow:0 1px 0 #fffcf8 inset,0 1.4cqw 3.5cqw #49392328,0 .45cqw .75cqw #49392324;
+}
+.paper::before{
+ content:"";position:absolute;inset:1.35cqw;border:1px solid #aa90624b;
+ box-shadow:0 1px 0 #fffefa80;pointer-events:none;
+}
+.v4-story{background:#e6ddd0;padding-bottom:8cqw}
+.v4-story>.wide{height:82cqw;object-position:center 39%}
+.v4-story>.paper{margin:-6cqw 7cqw 0;padding:7cqw 7cqw 7.5cqw}
+.v4-story>.paper .en{font:640 2.7cqw Pretendard,sans-serif;letter-spacing:.14em}
+.proof-editorial{
+ padding:14cqw 7cqw 10cqw;
+ background:linear-gradient(180deg,#152b2440,#1d372adb 42%,#234032),url(P10.png) center 28%/cover no-repeat;
+}
+.proof-ticket header{padding:7cqw 7cqw 4.5cqw}
+.proof-ticket header .en{margin:0 0 2cqw;font:650 2.65cqw Pretendard,sans-serif;letter-spacing:.1em}
+.proof-ticket header h2{font-size:6.5cqw}
+.proof-ticket .proof-list{margin:0 7cqw}
+.proof-ticket .proof-list article{padding:3.7cqw 0}
+.proof-ticket .proof-list article span{font:540 4.6cqw Pretendard,sans-serif}
+.proof-ticket .notice{padding:3.5cqw 7cqw 6cqw}
+.routine-editorial .split{position:relative;background:#ded6c8;grid-template-columns:47% 53%}
+.routine-editorial .split>.routine-ticket{margin-left:5cqw;margin-right:-5cqw;padding:6.4cqw 4.1cqw 6.5cqw}
+.routine-ticket .en{font:650 2.8cqw Pretendard,sans-serif;letter-spacing:.12em}
+.routine-ticket h2{font-size:5.75cqw}
+.routine-editorial .split>img{height:82cqw;object-position:56% center}
+.hero-copy{padding-top:3.3cqw}
+.hero-copy h1{margin:1.4cqw 0 1.25cqw}
+.split>.reveal-spread{padding:0;align-self:stretch}
+.reveal-spread>img{height:100%;min-height:85cqw}
