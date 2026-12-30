@@ -32,7 +32,6 @@
 .v6-enhanced .v6-depth-frame>img{transform:translate3d(0,var(--depth-y,0px),0) scale(1.12)}
 .v6 #P06_Solution .v6-depth-frame{background:#1d3c31}
 .v6 #P06_Solution .v6-depth-frame>img{height:100cqw;object-position:50% 61%}
-.v6 #P13_Contents .v6-depth-frame>img{height:112cqw;aspect-ratio:auto;object-position:50% 55%}
 .v6 #P14_Zones .bodycopy{padding-bottom:4.1cqw}
 .v6-zones{background:#eae4d9}
 .v6-tabs{display:none}
@@ -136,8 +135,6 @@
 }
 .v6-enhanced #P12_Research .split>img[data-reveal]:not(.is-visible){transform:translateX(-2.6cqw)}
 .v6-enhanced #P12_Research .split>div[data-reveal]:not(.is-visible){transform:translateX(2.6cqw)}
-.v6-enhanced #P13_Contents .v6-depth.is-visible .v6-depth-pin{animation:v6-product-depth 1.6s var(--v6-ease) both}
-@keyframes v6-product-depth{from{opacity:.7;transform:scale(.99)}to{opacity:1;transform:scale(1)}}
 .v6-enhanced .v6-steps>div>p{transition:opacity .85s var(--v6-ease),transform .85s var(--v6-ease)}
 .v6-enhanced .v6-steps>div:not(.is-visible)>p{opacity:.55;transform:translateY(1cqw)}
 .v6 .first-price b .v6-count,.v6 .first-price b .v6-count>span{font-size:inherit}
